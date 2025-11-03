@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problema - SIGPRA</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #92eb97;
+            --accent-color: #cae1e7;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --border-color: #bdc3c7;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text-color); background-color: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        header { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 2rem 0; text-align: center; box-shadow: var(--shadow); }
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); }
+
+        .section { padding: 3rem 0; background-color: white; margin: 2rem 0; border-radius: 10px; box-shadow: var(--shadow); position: relative; }
+        .section-title { color: var(--primary-color); font-size: 2rem; margin-bottom: 1.5rem; text-align: center; position: relative; padding-bottom: 0.5rem; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: var(--secondary-color); border-radius: 2px; }
+
+        .problem-item { background: white; padding: 1.5rem; border-left: 4px solid var(--secondary-color); border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 1rem; }
+        .problem-item h3 { margin-bottom: 0.5rem; color: var(--primary-color); }
+
+        .quote { font-style: italic; padding: 1.5rem; border-left: 4px solid var(--secondary-color); margin: 1.5rem 0; background: #f8f9fa; border-radius: 6px; }
+
+        .btn { display: inline-block; background: var(--secondary-color); color: white; padding: 0.75rem 1.5rem; border-radius: 30px; text-decoration: none; font-weight: 600; transition: var(--transition); border: none; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .btn:hover { background: #92dd92; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+
+        footer { background: var(--dark-color); color: white; text-align: center; padding: 2rem 0; margin-top: 3rem; }
+
+        /* Navbar */
+        nav { background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .nav-container img { max-height: 80px; width: auto; display: block; margin-right: 20px; }
+        .nav-menu { display: flex; gap: 2rem; }
+        .nav-link { color: var(--text-color); text-decoration: none; font-weight: 500; transition: var(--transition); padding: 0.5rem 1rem; border-radius: 4px; }
+        .nav-link:hover { color: var(--secondary-color); background: rgba(52,152,219,0.1); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; color: var(--primary-color); cursor: pointer; }
+
+        .btn-back-to-nav { position: absolute; top: 20px; right: 20px; background: var(--primary-color); color: white; padding: 0.5rem 1rem; border-radius: 20px; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: var(--transition); box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .btn-back-to-nav:hover { background: #1a252c; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+
+        @media (max-width: 768px) {
+            .nav-menu { position: fixed; top: 60px; left: 0; right: 0; background: white; flex-direction: column; gap: 1rem; padding: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; }
+            .nav-menu.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .btn-back-to-nav { top: 10px; right: 10px; padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html"><img src="img/logo.png" alt="CANDELARIA"></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="problema.html" class="nav-link">Problema</a>
+                <a href="solucion.html" class="nav-link">Solución</a>
+                <a href="caracteristicas.html" class="nav-link">Características</a>
+                <a href="beneficios.html" class="nav-link">Beneficios</a>
+                <a href="contacto.html" class="nav-link">Contacto</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section problem-section">
+            <div class="container">
+                <a href="index.html" class="btn-back-to-nav">↑ Volver al inicio</a>
+                <h2 class="section-title">Mundo del Problema</h2>
+
+                <p>Una institución educativa organiza múltiples proyectos y actividades durante el año: académicos, culturales, deportivos y comunitarios. Sin embargo, carece de un sistema unificado para gestionar esta información.</p>
+
+                <div class="problem-item">
+                    <h3>Proyectos académicos</h3>
+                    <p>(Investigación, innovación, ferias de ciencia)</p>
+                </div>
+                <div class="problem-item">
+                    <h3>Actividades culturales</h3>
+                    <p>(Muestras artísticas, eventos literarios)</p>
+                </div>
+                <div class="problem-item">
+                    <h3>Actividades deportivas</h3>
+                    <p>(Torneos, campeonatos, encuentros intercolegiados)</p>
+                </div>
+                <div class="problem-item">
+                    <h3>Proyectos comunitarios</h3>
+                    <p>(Brigadas sociales, campañas ambientales)</p>
+                </div>
+
+                <p>Actualmente los datos se guardan en documentos físicos y hojas de cálculo, provocando problemas como:</p>
+                <div class="problem-item"><h3>Dificultad para saber qué recursos están disponibles o prestados</h3></div>
+                <div class="problem-item"><h3>Falta de control sobre los participantes de cada proyecto</h3></div>
+                <div class="problem-item"><h3>Imposibilidad de hacer un seguimiento histórico de las actividades</h3></div>
+                <div class="problem-item"><h3>Información incompleta sobre patrocinios y apoyos recibidos</h3></div>
+                <div class="problem-item"><h3>Ausencia de reportes consolidados para la toma de decisiones</h3></div>
+
+                <div class="quote">
+                    "La institución ha decidido implementar un Sistema Integral de Gestión de Proyectos y Recursos Académicos que permita una gestión eficiente y transparente de todas sus actividades."
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 CANDELARIA - Sistema Integral de Gestión de Proyectos y Recursos Académicos</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

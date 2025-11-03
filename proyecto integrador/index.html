@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGPRA - Sistema Integral de Gestión de Proyectos y Recursos Académicos</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #92eb97;
+            --accent-color: #cae1e7;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --border-color: #bdc3c7;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text-color); background-color: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        header { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 2rem 0; text-align: center; box-shadow: var(--shadow); }
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); }
+        header p { font-size: 1.2rem; opacity: 0.9; }
+
+        .section { padding: 3rem 0; background-color: white; margin: 2rem 0; border-radius: 10px; box-shadow: var(--shadow); position: relative; }
+        .section-title { color: var(--primary-color); font-size: 2rem; margin-bottom: 1.5rem; text-align: center; position: relative; padding-bottom: 0.5rem; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: var(--secondary-color); border-radius: 2px; }
+
+        .btn { display: inline-block; background: var(--secondary-color); color: white; padding: 0.75rem 1.5rem; border-radius: 30px; text-decoration: none; font-weight: 600; transition: var(--transition); border: none; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
+        .btn:hover { background: #92dd92; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); }
+        .btn-primary { background: var(--primary-color); }
+        .btn-primary:hover { background: #1a252c; }
+        .btn-accent { background: var(--accent-color); }
+        .btn-accent:hover { background: #c0392b; }
+
+        footer { background: var(--dark-color); color: white; text-align: center; padding: 2rem 0; margin-top: 3rem; }
+
+        /* Navbar */
+        nav { background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .nav-container img { max-height: 80px; width: auto; display: block; margin-right: 20px; }
+        .nav-menu { display: flex; gap: 2rem; }
+        .nav-link { color: var(--text-color); text-decoration: none; font-weight: 500; transition: var(--transition); padding: 0.5rem 1rem; border-radius: 4px; }
+        .nav-link:hover { color: var(--secondary-color); background: rgba(52,152,219,0.1); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; color: var(--primary-color); cursor: pointer; }
+
+        @media (max-width: 768px) {
+            .nav-menu { position: fixed; top: 60px; left: 0; right: 0; background: white; flex-direction: column; gap: 1rem; padding: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; }
+            .nav-menu.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+        }
+
+        /* Sections summary */
+        .section p { text-align: center; font-size: 1rem; max-width: 800px; margin: 0 auto 1rem auto; }
+        .section .btn { display: block; margin: 1rem auto 0 auto; text-align: center; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html"><img src="img/logo.png" alt="CANDELARIA"></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="problema.html" class="nav-link">Problema</a>
+                <a href="solucion.html" class="nav-link">Solución</a>
+                <a href="caracteristicas.html" class="nav-link">Características</a>
+                <a href="beneficios.html" class="nav-link">Beneficios</a>
+                <a href="contacto.html" class="nav-link">Contacto</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header id="inicio">
+        <div class="container">
+            <h1>Sistema Integral de Gestión de Proyectos y Recursos Académicos</h1>
+            <p>Optimiza la gestión de proyectos académicos y recursos institucionales para un impacto educativo positivo.</p>
+            <a href="solucion.html" class="btn btn-primary">Conoce más</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Problema -->
+        <section class="section problem-section">
+            <div class="container">
+                <h2 class="section-title">Mundo del Problema</h2>
+                <p>Actualmente la institución no cuenta con un sistema unificado para gestionar todos sus proyectos y actividades académicas, culturales, deportivas y comunitarias.</p>
+                <a href="problema.html" class="btn btn-primary">Ver más</a>
+            </div>
+        </section>
+
+        <!-- Solución -->
+        <section class="section solution-section">
+            <div class="container">
+                <h2 class="section-title">Nuestra Solución</h2>
+                <p>El SIGPRA permite registrar, gestionar y monitorear todos los proyectos y actividades académicas y los recursos asociados a ellos.</p>
+                <a href="solucion.html" class="btn btn-primary">Ver más</a>
+            </div>
+        </section>
+
+        <!-- Características -->
+        <section class="section features-section">
+            <div class="container">
+                <h2 class="section-title">Características Principales</h2>
+                <p>Suite completa de herramientas para la gestión académica: proyectos, inventario, participantes, calendario, reportes y seguridad.</p>
+                <a href="caracteristicas.html" class="btn btn-primary">Ver más</a>
+            </div>
+        </section>
+
+        <!-- Beneficios -->
+        <section class="section benefits-section">
+            <div class="container">
+                <h2 class="section-title">Beneficios del SIGPRA</h2>
+                <p>Mejora el aprovechamiento de recursos, garantiza transparencia, facilita la toma de decisiones y reduce costos operativos.</p>
+                <a href="beneficios.html" class="btn btn-primary">Ver más</a>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="section contact-section">
+            <div class="container">
+                <h2 class="section-title">Contacto</h2>
+                <p>¿Listo para transformar la gestión académica de tu institución? Contáctanos para una demostración gratuita del SIGPRA.</p>
+                <a href="contacto.html" class="btn btn-accent">Contáctanos</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2023 CANDELARIA - Sistema Integral de Gestión de Proyectos y Recursos Académicos</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
